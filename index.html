@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>دفتر الكريدي والمصاريف</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --surface-2: #eef3f2;
+      --text: #132a27;
+      --muted: #5b726e;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #ccfbf1;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --border: #dce6e3;
+      --shadow: 0 4px 16px rgba(15, 118, 110, 0.08);
+      --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #0b1413;
+      --surface: #132220;
+      --surface-2: #1b2f2c;
+      --text: #ecfdf5;
+      --muted: #94b0ab;
+      --primary: #14b8a6;
+      --primary-dark: #0d9488;
+      --primary-soft: #134e4a;
+      --danger: #f87171;
+      --danger-soft: #450a0a;
+      --success: #4ade80;
+      --success-soft: #052e16;
+      --border: #233b37;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 18px 16px 22px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .app-sub {
+      margin: 4px 0 0;
+      font-size: 0.82rem;
+      opacity: 0.9;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .stat-value.pos { color: var(--success); }
+    .stat-value.neg { color: var(--danger); }
+    .stat-value.pri { color: var(--primary); }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    .btn-sm {
+      padding: 8px 11px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .item-title {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .item-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-unpaid {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .badge-paid {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+      max-width: 460px;
+      border-radius: 20px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px;
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 12px;
+      font-size: 0.9rem;
+    }
+
+    .row-flex {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .print-only {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        padding-bottom: 0 !important;
+      }
+      header, .bottom-nav, .actions-row, .item-actions, .tabs, .no-print, .modal-backdrop {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+        margin-bottom: 14px;
+        border-bottom: 2px solid #000;
+        padding-bottom: 8px;
+      }
+      .card, .item {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+        background: #fff !important;
+        color: #000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div>
+        <h1 class="app-title">دفتر الكريدي والمصاريف</h1>
+        <p class="app-sub">محلي بالكامل • يعمل بدون إنترنت • خصوصيتك محفوظة على جهازك</p>
+      </div>
+      <div class="row-flex" style="gap:6px;">
+        <button class="icon-btn" onclick="printStatement()">🖨️ طباعة</button>
+        <button class="icon-btn" onclick="toggleDark()">🌓 مظهر</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="print-only">
+      <h2 style="margin:0;">كشف حساب الكريدي والمصاريف</h2>
+      <div id="print-date" style="font-size:0.85rem; color:#444;"></div>
+    </div>
+
+    <!-- الرئيسية -->
+    <section id="page-home" class="page active">
+      <div class="grid-3">
+        <div class="card">
+          <div class="stat-label">لي عند الناس</div>
+          <div id="stat-owed-to-me" class="stat-value pos">0 دج</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">عليّ للناس</div>
+          <div id="stat-owed-by-me" class="stat-value neg">0 دج</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">مصاريف هذا الشهر</div>
+          <div id="stat-month-exp" class="stat-value pri">0 دج</div>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn btn-primary" onclick="openCreditModal()">+ إضافة كريدي</button>
+        <button class="btn btn-soft" onclick="openExpenseModal()">+ إضافة مصروف</button>
+      </div>
+
+      <div class="card">
+        <div class="item-title" style="margin-bottom: 8px;">آخر عمليات الكريدي غير المسددة</div>
+        <div id="home-recent-credits"></div>
+      </div>
+    </section>
+
+    <!-- الكريدي -->
+    <section id="page-credits" class="page">
+      <div class="tabs">
+        <button id="tab-lent" class="tab-btn active" onclick="setCreditTab('lent')">لي عند الناس</button>
+        <button id="tab-borrowed" class="tab-btn" onclick="setCreditTab('borrowed')">عليّ للناس</button>
+      </div>
+
+      <div class="row-flex no-print" style="margin-bottom: 12px;">
+        <input type="text" id="credit-search" placeholder="ابحث بالاسم أو الملاحظة..." oninput="renderCredits()" style="flex: 1; min-width: 170px;" />
+        <select id="credit-filter-status" onchange="renderCredits()" style="width: auto; min-width: 115px;">
+          <option value="all">الكل</option>
+          <option value="unpaid">متبقي</option>
+          <option value="paid">مسدد</option>
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="openCreditModal()">+ جديد</button>
+      </div>
+
+      <div id="credits-list"></div>
+    </section>
+
+    <!-- المصاريف -->
+    <section id="page-expenses" class="page">
+      <div class="row-flex no-print" style="margin-bottom: 12px;">
+        <input type="text" id="exp-search" placeholder="ابحث في المصاريف..." oninput="renderExpenses()" style="flex: 1; min-width: 150px;" />
+        <select id="exp-filter-cat" onchange="renderExpenses()" style="width: auto; min-width: 120px;">
+          <option value="all">كل الفئات</option>
+          <option value="أكل">أكل</option>
+          <option value="نقل">نقل</option>
+          <option value="فواتير">فواتير</option>
+          <option value="عائلة">عائلة</option>
+          <option value="أخرى">أخرى</option>
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="openExpenseModal()">+ مصروف</button>
+      </div>
+
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="stat-label">إجمالي المصاريف المعروضة:</span>
+        <strong id="exp-filtered-total" class="stat-value pri" style="margin:0;">0 دج</strong>
+      </div>
+
+      <div id="expenses-list"></div>
+    </section>
+
+    <!-- الإعدادات -->
+    <section id="page-settings" class="page">
+      <div class="card">
+        <div class="item-title">وحدة عرض المبالغ</div>
+        <div class="item-meta" style="margin-bottom:10px;">اختر عرض المبالغ بالدينار الجزائري أو بالسنتيم (1 دج = 100 سنتيم).</div>
+        <select id="unit-select" onchange="changeUnit(this.value)">
+          <option value="dzd">دينار جزائري (دج)</option>
+          <option value="centime">سنتيم (1 دج = 100 سنتيم)</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <div class="item-title">النسخ الاحتياطي والطباعة</div>
+        <div class="item-meta" style="margin-bottom:12px;">احفظ نسخة من بياناتك أو اطبع كشفاً ورقياً / PDF.</div>
+        <div class="row-flex">
+          <button class="btn btn-primary btn-sm" onclick="exportBackup()">تحميل نسخة احتياطية</button>
+          <label class="btn btn-soft btn-sm" style="margin:0; cursor:pointer;">
+            استرجاع نسخة
+            <input type="file" accept=".json" onchange="importBackup(event)" style="display:none;" />
+          </label>
+          <button class="btn btn-soft btn-sm" onclick="printStatement()">🖨️ طباعة الكشف</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="item-title">الخصوصية وتنبيه قانوني</div>
+        <p class="item-meta" style="margin-top:6px;">
+          جميع بيانات الكريدي والمصاريف تُخزّن محلياً داخل متصفحك فقط ولا تُرسل إلى أي خادم خارجي. يُرجى الالتزام بالقوانين المحلية المعمول بها عند تسجيل أي معاملات أو بيانات أشخاص.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة إضافة كريدي -->
+  <div id="credit-modal" class="modal-backdrop">
+    <div class="modal">
+      <h3 style="margin-top:0;">إضافة عملية كريدي</h3>
+      <form onsubmit="saveCredit(event)">
+        <div class="form-group">
+          <label>النوع</label>
+          <select id="c-type">
+            <option value="lent">لي عند شخص (أعطيته / له عليّ دين)</option>
+            <option value="borrowed">عليّ لشخص (أخذت منه / لي عليه دين)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>اسم الشخص *</label>
+          <input type="text" id="c-name" required placeholder="مثال: كريم / بقال الحي" />
+        </div>
+        <div class="form-group">
+          <label>رقم الهاتف (اختياري للتذكير عبر واتساب)</label>
+          <input type="tel" id="c-phone" placeholder="مثال: 0550123456 أو 213550123456" />
+        </div>
+        <div class="form-group">
+          <label>المبلغ بالدينار الجزائري (دج) *</label>
+          <input type="number" id="c-amount" required min="1" step="any" placeholder="مثال: 2500" />
+        </div>
+        <div class="form-group">
+          <label>ملاحظة</label>
+          <input type="text" id="c-note" placeholder="مثال: سلعة غذائية / سلفة" />
+        </div>
+        <div class="row-flex" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('credit-modal')">إلغاء</button>
+          <button type="submit" class="btn btn-primary btn-sm">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة مصروف -->
+  <div id="expense-modal" class="modal-backdrop">
+    <div class="modal">
+      <h3 style="margin-top:0;">إضافة مصروف</h3>
+      <form onsubmit="saveExpense(event)">
+        <div class="form-group">
+          <label>المبلغ بالدينار الجزائري (دج) *</label>
+          <input type="number" id="e-amount" required min="1" step="any" placeholder="مثال: 600" />
+        </div>
+        <div class="form-group">
+          <label>الفئة</label>
+          <select id="e-cat">
+            <option value="أكل">أكل</option>
+            <option value="نقل">نقل</option>
+            <option value="فواتير">فواتير</option>
+            <option value="عائلة">عائلة</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>ملاحظة</label>
+          <input type="text" id="e-note" placeholder="مثال: خبز وخضر / بنزين" />
+        </div>
+        <div class="row-flex" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('expense-modal')">إلغاء</button>
+          <button type="submit" class="btn btn-primary btn-sm">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- شريط التنقل السفلي -->
+  <nav class="bottom-nav">
+    <button id="nav-home" class="nav-btn active" onclick="goPage('home')">🏠<span>الرئيسية</span></button>
+    <button id="nav-credits" class="nav-btn" onclick="goPage('credits')">📒<span>الكريدي</span></button>
+    <button id="nav-expenses" class="nav-btn" onclick="goPage('expenses')">💸<span>المصاريف</span></button>
+    <button id="nav-settings" class="nav-btn" onclick="goPage('settings')">⚙️<span>الإعدادات</span></button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'dz_credits_expenses_v1';
+    let state = {
+      credits: [],
+      expenses: [],
+      unit: 'dzd',
+      dark: false
+    };
+    let currentCreditTab = 'lent';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.error(e);
+      }
+      if (state.dark) document.body.classList.add('dark');
+      document.getElementById('unit-select').value = state.unit || 'dzd';
+      renderAll();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function formatMoney(amountDzd) {
+      const num = Number(amountDzd) || 0;
+      if (state.unit === 'centime') {
+        return `${Math.round(num * 100).toLocaleString('ar-DZ')} سنتيم`;
+      }
+      return `${num.toLocaleString('ar-DZ')} دج`;
+    }
+
+    function goPage(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`page-${page}`).classList.add('active');
+      document.getElementById(`nav-${page}`).classList.add('active');
+    }
+
+    function setCreditTab(tab) {
+      currentCreditTab = tab;
+      document.getElementById('tab-lent').classList.toggle('active', tab === 'lent');
+      document.getElementById('tab-borrowed').classList.toggle('active', tab === 'borrowed');
+      renderCredits();
+    }
+
+    function openCreditModal() {
+      document.getElementById('c-type').value = currentCreditTab;
+      document.getElementById('c-name').value = '';
+      document.getElementById('c-phone').value = '';
+      document.getElementById('c-amount').value = '';
+      document.getElementById('c-note').value = '';
+      document.getElementById('credit-modal').classList.add('open');
+    }
+
+    function openExpenseModal() {
+      document.getElementById('e-amount').value = '';
+      document.getElementById('e-note').value = '';
+      document.getElementById('expense-modal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function printStatement() {
+      document.getElementById('print-date').textContent = 'تاريخ الطباعة: ' + new Date().toLocaleString('ar-DZ');
+      window.print();
+    }
+
+    function saveCredit(e) {
+      e.preventDefault();
+      const amount = Number(document.getElementById('c-amount').value);
+      if (!amount || amount <= 0) return;
+
+      state.credits.unshift({
+        id: Date.now(),
+        type: document.getElementById('c-type').value,
+        name: document.getElementById('c-name').value.trim(),
+        phone: document.getElementById('c-phone').value.trim(),
+        total: amount,
+        paid: 0,
+        note: document.getElementById('c-note').value.trim(),
+        date: new Date().toLocaleDateString('ar-DZ')
+      });
+
+      closeModal('credit-modal');
+      saveState();
+    }
+
+    function addPartialPayment(id) {
+      const item = state.credits.find(c => c.id === id);
+      if (!item) return;
+      const remaining = Math.max(0, item.total - item.paid);
+      const val = prompt(`المتبقي: ${remaining} دج\nأدخل مبلغ الدفعة المسددة بالدينار:`, remaining);
+      if (val === null) return;
+      const pay = Number(val);
+      if (isNaN(pay) || pay <= 0) return;
+      item.paid = Math.min(item.total, item.paid + pay);
+      saveState();
+    }
+
+    function sendWhatsappReminder(id) {
+      const item = state.credits.find(c => c.id === id);
+      if (!item) return;
+      const remaining = Math.max(0, item.total - item.paid);
+      const msg = encodeURIComponent(
+        `السلام عليكم ${item.name}، تذكير ودي بخصوص الحساب: المبلغ المتبقي هو ${formatMoney(remaining)}${item.note ? ' (' + item.note + ')' : ''}. بارك الله فيك.`
+      );
+      let cleanPhone = (item.phone || '').replace(/\D/g, '');
+      if (cleanPhone.startsWith('0') && cleanPhone.length === 10) {
+        cleanPhone = '213' + cleanPhone.slice(1);
+      }
+      const url = cleanPhone ? `https://wa.me/${cleanPhone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+      window.open(url, '_blank');
+    }
+
+    function deleteCredit(id) {
+      if (!confirm('هل تريد حذف هذا السجل؟')) return;
+      state.credits = state.credits.filter(c => c.id !== id);
+      saveState();
+    }
+
+    function saveExpense(e) {
+      e.preventDefault();
+      const amount = Number(document.getElementById('e-amount').value);
+      if (!amount || amount <= 0) return;
+
+      const now = new Date();
+      state.expenses.unshift({
+        id: Date.now(),
+        amount,
+        cat: document.getElementById('e-cat').value,
+        note: document.getElementById('e-note').value.trim(),
+        date: now.toLocaleDateString('ar-DZ'),
+        monthKey: `${now.getFullYear()}-${now.getMonth() + 1}`
+      });
+
+      closeModal('expense-modal');
+      saveState();
+    }
+
+    function deleteExpense(id) {
+      if (!confirm('حذف هذا المصروف؟')) return;
+      state.expenses = state.expenses.filter(x => x.id !== id);
+      saveState();
+    }
+
+    function changeUnit(val) {
+      state.unit = val;
+      saveState();
+    }
+
+    function toggleDark() {
+      state.dark = !state.dark;
+      document.body.classList.toggle('dark', state.dark);
+      saveState();
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `daftar-dz-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (imported && Array.isArray(imported.credits) && Array.isArray(imported.expenses)) {
+            state = { ...state, ...imported };
+            saveState();
+            alert('تم استرجاع النسخة الاحتياطية بنجاح.');
+          } else {
+            alert('ملف النسخة غير صالح.');
+          }
+        } catch {
+          alert('تعذر قراءة الملف.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function renderAll() {
+      let owedToMe = 0;
+      let owedByMe = 0;
+
+      state.credits.forEach(c => {
+        const rem = Math.max(0, (c.total || 0) - (c.paid || 0));
+        if (c.type === 'lent') owedToMe += rem;
+        else owedByMe += rem;
+      });
+
+      const now = new Date();
+      const currentMonthKey = `${now.getFullYear()}-${now.getMonth() + 1}`;
+      const monthExp = state.expenses
+        .filter(x => x.monthKey === currentMonthKey)
+        .reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+
+      document.getElementById('stat-owed-to-me').textContent = formatMoney(owedToMe);
+      document.getElementById('stat-owed-by-me').textContent = formatMoney(owedByMe);
+      document.getElementById('stat-month-exp').textContent = formatMoney(monthExp);
+
+      const recentUnpaid = state.credits
+        .filter(c => (c.total - c.paid) > 0)
+        .slice(0, 4);
+
+      const homeBox = document.getElementById('home-recent-credits');
+      if (!recentUnpaid.length) {
+        homeBox.innerHTML = '<div class="empty">لا توجد ديون غير مسددة حالياً.</div>';
+      } else {
+        homeBox.innerHTML = recentUnpaid.map(c => {
+          const rem = Math.max(0, c.total - c.paid);
+          return `
+            <div class="item" style="margin-bottom:8px;">
+              <div class="item-top">
+                <div>
+                  <div class="item-title">${escapeHtml(c.name)}</div>
+                  <div class="item-meta">${c.type === 'lent' ? 'له عليك' : 'لك عليه'} • ${escapeHtml(c.note || c.date)}</div>
+                </div>
+                <strong style="color:${c.type === 'lent' ? 'var(--success)' : 'var(--danger)'}">${formatMoney(rem)}</strong>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      renderCredits();
+      renderExpenses();
+    }
+
+    function renderCredits() {
+      const q = (document.getElementById('credit-search')?.value || '').trim().toLowerCase();
+      const status = document.getElementById('credit-filter-status')?.value || 'all';
+      const list = state.credits.filter(c => {
+        if (c.type !== currentCreditTab) return false;
+        const rem = Math.max(0, c.total - c.paid);
+        if (status === 'paid' && rem > 0) return false;
+        if (status === 'unpaid' && rem === 0) return false;
+        const matchesText = !q ||
+          c.name.toLowerCase().includes(q) ||
+          (c.note || '').toLowerCase().includes(q);
+        return matchesText;
+      });
+      const box = document.getElementById('credits-list');
+
+      if (!list.length) {
+        box.innerHTML = '<div class="empty">لا توجد سجلات مطابقة.</div>';
+        return;
+      }
+
+      box.innerHTML = list.map(c => {
+        const rem = Math.max(0, c.total - c.paid);
+        const isPaid = rem === 0;
+        return `
+          <div class="item">
+            <div class="item-top">
+              <div>
+                <div class="item-title">${escapeHtml(c.name)}</div>
+                <div class="item-meta">الأصل: ${formatMoney(c.total)} • المسدد: ${formatMoney(c.paid)} • ${c.date}</div>
+                ${c.note ? `<div class="item-meta">ملاحظة: ${escapeHtml(c.note)}</div>` : ''}
+              </div>
+              <div style="text-align:left;">
+                <div style="font-weight:800; color:${isPaid ? 'var(--success)' : 'var(--danger)'}">${formatMoney(rem)}</div>
+                <span class="badge ${isPaid ? 'badge-paid' : 'badge-unpaid'}">${isPaid ? 'مسدد' : 'متبقي'}</span>
+              </div>
+            </div>
+            <div class="item-actions">
+              ${!isPaid ? `<button class="btn btn-primary btn-sm" onclick="addPartialPayment(${c.id})">تسجيل دفعة</button>` : ''}
+              ${!isPaid && c.type === 'lent' ? `<button class="btn btn-wa" onclick="sendWhatsappReminder(${c.id})">تذكير واتساب</button>` : ''}
+              <button class="btn btn-soft btn-sm" onclick="deleteCredit(${c.id})">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderExpenses() {
+      const q = (document.getElementById('exp-search')?.value || '').trim().toLowerCase();
+      const cat = document.getElementById('exp-filter-cat')?.value || 'all';
+      const list = state.expenses.filter(x => {
+        const matchesCat = cat === 'all' || x.cat === cat;
+        const matchesText = !q ||
+          x.cat.toLowerCase().includes(q) ||
+          (x.note || '').toLowerCase().includes(q);
+        return matchesCat && matchesText;
+      });
+      const total = list.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+      document.getElementById('exp-filtered-total').textContent = formatMoney(total);
+
+      const box = document.getElementById('expenses-list');
+      if (!list.length) {
+        box.innerHTML = '<div class="empty">لا توجد مصاريف مطابقة.</div>';
+        return;
+      }
+
+      box.innerHTML = list.map(x => `
+        <div class="item">
+          <div class="item-top">
+            <div>
+              <div class="item-title">${escapeHtml(x.cat)} ${x.note ? '— ' + escapeHtml(x.note) : ''}</div>
+              <div class="item-meta">${x.date}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <strong>${formatMoney(x.amount)}</strong>
+              <button class="btn btn-soft btn-sm" onclick="deleteExpense(${x.id})">حذف</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    loadState();
+  </script>
+</body>
+</html>
