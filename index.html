@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5c361e" />
+  <title>معرض الأثاث العصري — موقع إلكتروني</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbf9f6;
+      --surface: #ffffff;
+      --surface-2: #f3ece2;
+      --text: #221812;
+      --muted: #6c5d53;
+      --primary: #7a4626;
+      --primary-dark: #552e16;
+      --soft: #fdf4ea;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --border: #e7ddd0;
+      --shadow: 0 10px 28px rgba(85, 46, 22, 0.08);
+      --radius: 20px;
+    }
+
+    body.dark {
+      --bg: #110c09;
+      --surface: #1b1410;
+      --surface-2: #271c16;
+      --text: #faf5ef;
+      --muted: #b6a69a;
+      --primary: #d99757;
+      --primary-dark: #884e24;
+      --soft: #2b1c12;
+      --success: #4ade80;
+      --success-soft: #052e16;
+      --border: #392a21;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* شريط التنقل */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    body.dark .navbar {
+      background: rgba(27, 20, 16, 0.92);
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--primary);
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 15px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-wa {
+      background: #15803d;
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    .cart-count {
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    /* القسم الترحيبي */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 64px 18px;
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        padding: 8px 0;
+      }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.7rem, 3.6vw, 2.65rem);
+      font-weight: 800;
+      line-height: 1.24;
+    }
+
+    .hero p {
+      margin: 0 0 24px;
+      font-size: 1.02rem;
+      opacity: 0.95;
+      max-width: 620px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .hero-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+    }
+
+    .hero-card ul {
+      margin: 0;
+      padding-right: 18px;
+      font-size: 0.92rem;
+    }
+
+    .hero-card li {
+      margin-bottom: 7px;
+    }
+
+    /* الأقسام */
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 46px 18px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .section-sub {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 22px 0;
+      align-items: center;
+    }
+
+    .cat-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cat-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 940px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 620px) {
+      .products-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-top {
+      background: linear-gradient(135deg, var(--soft), var(--surface-2));
+      padding: 20px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .pill-ok {
+      background: var(--success-soft);
+      color: var(--success);
+      border: none;
+    }
+
+    .card-body {
+      padding: 18px;
+      flex: 1;
+    }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .card-spec {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .card-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .card-actions {
+      padding: 12px 18px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 800px) {
+      .benefits-grid { grid-template-columns: 1fr; }
+    }
+
+    .benefit-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .benefit-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.06rem;
+    }
+
+    .benefit-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* لوحة الإدارة المخفية لصاحب الموقع */
+    .owner-drawer {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .owner-drawer.open {
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 650px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    /* النوافذ المنبثقة للزبون */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 28px 18px;
+      margin-top: 20px;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 38px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شريط التنقل -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand" onclick="handleBrandSecretTap()" title="معرض الأثاث">
+        🛋️ <span id="brand-name">معرض الأثاث العصري</span>
+      </div>
+      <div class="nav-links">
+        <a href="#products">المنتجات</a>
+        <a href="#why-us">مميزاتنا</a>
+        <a href="#custom-order">طلب خاص</a>
+      </div>
+      <div class="nav-right">
+        <button class="btn btn-primary btn-sm" onclick="openCart()">
+          🛒 سلة الطلب <span id="cart-badge" class="cart-count">0</span>
+        </button>
+        <button class="btn btn-outline btn-sm" onclick="toggleDark()">🌓</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- الواجهة الترحيبية للزبون -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-badge">معرض وورشة أثاث • تصاميم للمنزل والمكتب</span>
+        <h1>اختر أثاثاً يكمّل جمال منزلك ويدوم لسنوات</h1>
+        <p>تصفح مجموعتنا المختارة من غرف النوم، الصالونات، المطابخ، والمكاتب، أو اطلب تفصيل قطعة بمقاسات ولمسات تناسب مساحتك.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="#products" class="btn btn-primary" style="background:#ffffff; color:#552e16;">استعرض المنتجات</a>
+          <a href="#custom-order" class="btn btn-outline" style="color:#ffffff; border-color:rgba(255,255,255,0.42);">اطلب تفصيلاً خاصاً</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>تجربة طلب سهلة ومباشرة</h3>
+        <ul>
+          <li>تصفّح الفئات والمواصفات بوضوح</li>
+          <li>أضف عدة قطع إلى سلة الطلب</li>
+          <li>أرسل طلبك مباشرة عبر واتساب</li>
+          <li>إمكانية التفصيل حسب المساحة والذوق</li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- قسم المنتجات -->
+  <main id="products" class="section">
+    <!-- لوحة صاحب الموقع المخفية (تُفتح بنقر اسم المعرض 3 مرات متتالية) -->
+    <div id="owner-drawer" class="owner-drawer">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <strong>إدارة كتالوج الزبائن (لصاحب الموقع)</strong>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="exportJson()">حفظ JSON</button>
+          <label class="btn btn-outline btn-sm" style="margin:0; cursor:pointer;">
+            استرجاع JSON
+            <input type="file" accept=".json" onchange="importJson(event)" style="display:none;" />
+          </label>
+          <button class="btn btn-outline btn-sm" onclick="toggleOwner(false)">إخفاء</button>
+        </div>
+      </div>
+
+      <div class="form-grid" style="margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--border);">
+        <div class="field">
+          <label>اسم المعرض / الموقع</label>
+          <input type="text" id="cfg-brand" oninput="saveSettings()" />
+        </div>
+        <div class="field">
+          <label>رقم واتساب لاستقبال طلبات الزبائن (مع رمز الدولة دون +)</label>
+          <input type="tel" id="cfg-wa" placeholder="مثال: 213550000000" oninput="saveSettings()" />
+        </div>
+      </div>
+
+      <form onsubmit="saveItem(event)" class="form-grid">
+        <input type="hidden" id="edit-id" />
+        <div class="field">
+          <label>اسم القطعة *</label>
+          <input type="text" id="f-name" required placeholder="مثال: طقم صالون خشب طبيعي" />
+        </div>
+        <div class="field">
+          <label>الفئة</label>
+          <select id="f-cat">
+            <option value="غرف نوم">غرف نوم</option>
+            <option value="صالونات">صالونات</option>
+            <option value="مطابخ">مطابخ</option>
+            <option value="مكاتب">مكاتب</option>
+            <option value="تفصيل خاص">تفصيل خاص</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>المواصفات / المقاسات</label>
+          <input type="text" id="f-spec" placeholder="مثال: 7 مقاعد • خشب متين" />
+        </div>
+        <div class="field">
+          <label>حالة التوفر</label>
+          <select id="f-status">
+            <option value="جاهز للطلب">جاهز للطلب</option>
+            <option value="متاح للتفصيل">متاح للتفصيل</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>السعر للزبون</label>
+          <input type="text" id="f-price" placeholder="مثال: 92,000 دج أو حسب المقاس" />
+        </div>
+        <div class="field">
+          <label>وصف إضافي</label>
+          <input type="text" id="f-desc" placeholder="تفاصيل اللون أو الخامة أو المدة" />
+        </div>
+        <div class="field field-full" style="display:flex; gap:8px; justify-content:flex-end;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="clearForm()">مسح النموذج</button>
+          <button type="submit" class="btn btn-primary btn-sm">حفظ المنتج</button>
+        </div>
+      </form>
+    </div>
+
+    <h2 class="section-title">تشكيلة الأثاث</h2>
+    <p class="section-sub">اختر الفئة أو ابحث عن قطعة، واضغط على "أضف للسلة" أو "معاينة التفاصيل".</p>
+
+    <div class="toolbar">
+      <button class="cat-btn active" onclick="filterCat('الكل', this)">الكل</button>
+      <button class="cat-btn" onclick="filterCat('غرف نوم', this)">غرف نوم</button>
+      <button class="cat-btn" onclick="filterCat('صالونات', this)">صالونات</button>
+      <button class="cat-btn" onclick="filterCat('مطابخ', this)">مطابخ</button>
+      <button class="cat-btn" onclick="filterCat('مكاتب', this)">مكاتب</button>
+      <button class="cat-btn" onclick="filterCat('تفصيل خاص', this)">تفصيل خاص</button>
+      <input type="text" id="q-input" class="search-input" placeholder="ابحث عن غرفة، صالون، مطبخ، أو مواصفة..." oninput="renderGrid()" />
+    </div>
+
+    <div id="products-grid" class="products-grid"></div>
+  </main>
+
+  <!-- لماذا يختارنا الزبون -->
+  <section id="why-us" class="section">
+    <h2 class="section-title">جودة تصنيع تليق بمنزلك</h2>
+    <p class="section-sub">نركّز على راحة الاستخدام ومتانة التفاصيل في كل قطعة.</p>
+    <div class="benefits-grid">
+      <div class="benefit-box">
+        <h3>✨ تصاميم متوازنة</h3>
+        <p>نجمع بين الخطوط العصرية والعملية اليومية لتناسب مختلف أنماط المنازل والمكاتب.</p>
+      </div>
+      <div class="benefit-box">
+        <h3>📏 مقاسات حسب الطلب</h3>
+        <p>نساعدك في اختيار أو تفصيل القطعة بما يتوافق مع مساحة غرفتك واحتياجات أسرتك.</p>
+      </div>
+      <div class="benefit-box">
+        <h3>💬 تواصل مباشر وواضح</h3>
+        <p>تأكيد التفاصيل والأسعار ومواعيد التسليم مباشرة معك دون تعقيد.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- نموذج طلب خاص للزبون -->
+  <section id="custom-order" class="section">
+    <div class="benefit-box">
+      <h2 class="section-title" style="margin-bottom:6px;">هل تبحث عن تفصيل خاص أو استفسار؟</h2>
+      <p class="section-sub" style="margin-bottom:18px;">أرسل طلبك مباشرة وسنرد عليك بخصوص التفاصيل والمقاسات والتوفر.</p>
+      <form onsubmit="submitCustom(event)" class="form-grid">
+        <div class="field">
+          <label>اسمك الكريم *</label>
+          <input type="text" id="c-name" required placeholder="مثال: يوسف" />
+        </div>
+        <div class="field">
+          <label>نوع القطعة المطلوبة</label>
+          <select id="c-cat">
+            <option value="غرفة نوم">غرفة نوم</option>
+            <option value="صالون">صالون</option>
+            <option value="مطبخ">مطبخ</option>
+            <option value="مكتب">مكتب</option>
+            <option value="تفصيل خاص">تفصيل خاص</option>
+          </select>
+        </div>
+        <div class="field field-full">
+          <label>المقاسات أو الملاحظات *</label>
+          <textarea id="c-note" rows="3" required placeholder="اكتب المقاسات التقريبية، اللون المفضل، أو أي استفسار..."></textarea>
+        </div>
+        <div class="field field-full">
+          <button type="submit" class="btn btn-wa">💬 إرسال الطلب عبر واتساب</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- نافذة معاينة تفاصيل القطعة -->
+  <div id="detail-modal" class="backdrop" onclick="if(event.target===this)closeDetail()">
+    <div class="modal" id="detail-content"></div>
+  </div>
+
+  <!-- نافذة سلة الطلبات -->
+  <div id="cart-modal" class="backdrop" onclick="if(event.target===this)closeCart()">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0;">سلة الطلبات</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeCart()">إغلاق</button>
+      </div>
+      <div id="cart-list"></div>
+      <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
+        <button class="btn btn-outline btn-sm" onclick="clearCart()">تفريغ السلة</button>
+        <button class="btn btn-wa btn-sm" onclick="sendCartWa()">💬 إرسال الطلب عبر واتساب</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong id="footer-brand">معرض الأثاث العصري</strong> — موقع إلكتروني للزبائن</div>
+      <div>عرض منتجات الأثاث وطلب التفصيل المباشر</div>
+    </div>
+  </footer>
+
+  <script>
+    const KEY = 'dz_client_furniture_site_v1';
+    let activeCat = 'الكل';
+    let brandTaps = 0;
+    let tapTimer = null;
+
+    const initialItems = [
+      {
+        id: 101,
+        name: 'غرفة نوم أنيقة بلمسة دافئة',
+        cat: 'غرف نوم',
+        spec: 'سرير مزدوج + خزانة واسعة + وحدتا إضاءة جانبية',
+        status: 'جاهز للطلب',
+        price: 'حسب العرض / الطلب',
+        desc: 'تصميم متين ومريح مع إمكانية تنسيق الألوان حسب الغرفة.'
+      },
+      {
+        id: 102,
+        name: 'صالون عصري مريح',
+        cat: 'صالونات',
+        spec: 'جلسة مريحة + قماش عملي + قاعدة ثابتة',
+        status: 'متاح للتفصيل',
+        price: 'حسب المقاس',
+        desc: 'مناسب لاستقبال الضيوف والاستخدام اليومي المريح.'
+      },
+      {
+        id: 103,
+        name: 'مطبخ عملي بتوزيع ذكي',
+        cat: 'مطابخ',
+        spec: 'خزائن علوية وسفلية بتنظيم سهل الوصول',
+        status: 'متاح للتفصيل',
+        price: 'يُحدّد حسب المساحة',
+        desc: 'تفصيل دقيق يراعي أبعاد مطبخك وراحة الحركة.'
+      },
+      {
+        id: 104,
+        name: 'مكتب عمل وتخزين منظم',
+        cat: 'مكاتب',
+        spec: 'سطح عمل واسع + أدراج جانبية عملية',
+        status: 'جاهز للطلب',
+        price: 'حسب الطلب',
+        desc: 'مناسب للدراسة أو العمل المنزلي والمكتبي.'
+      }
+    ];
+
+    let state = {
+      brandName: 'معرض الأثاث العصري',
+      waPhone: '',
+      dark: false,
+      items: initialItems,
+      cart: []
+    };
+
+    function load() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            items: Array.isArray(parsed.items) ? parsed.items : initialItems,
+            cart: Array.isArray(parsed.cart) ? parsed.cart : []
+          };
+        }
+      } catch (e) {}
+      document.body.classList.toggle('dark', !!state.dark);
+      syncBrand();
+      updateCartBadge();
+      renderGrid();
+    }
+
+    function persist() {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      syncBrand();
+      updateCartBadge();
+      renderGrid();
+    }
+
+    function syncBrand() {
+      const n = state.brandName || 'معرض الأثاث العصري';
+      document.title = n;
+      document.getElementById('brand-name').textContent = n;
+      document.getElementById('footer-brand').textContent = n;
+      document.getElementById('cfg-brand').value = n;
+      document.getElementById('cfg-wa').value = state.waPhone || '';
+    }
+
+    function saveSettings() {
+      state.brandName = (document.getElementById('cfg-brand').value || '').trim() || 'معرض الأثاث العصري';
+      state.waPhone = (document.getElementById('cfg-wa').value || '').replace(/\D/g, '');
+      localStorage.setItem(KEY, JSON.stringify(state));
+      document.title = state.brandName;
+      document.getElementById('brand-name').textContent = state.brandName;
+      document.getElementById('footer-brand').textContent = state.brandName;
+    }
+
+    function toggleDark() {
+      state.dark = !state.dark;
+      document.body.classList.toggle('dark', state.dark);
+      localStorage.setItem(KEY, JSON.stringify(state));
+    }
+
+    function handleBrandSecretTap() {
+      brandTaps += 1;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { brandTaps = 0; }, 900);
+      if (brandTaps >= 3) {
+        brandTaps = 0;
+        toggleOwner();
+      }
+    }
+
+    function toggleOwner(force) {
+      const el = document.getElementById('owner-drawer');
+      if (typeof force === 'boolean') {
+        el.classList.toggle('open', force);
+      } else {
+        el.classList.toggle('open');
+      }
+    }
+
+    function filterCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderGrid();
+    }
+
+    function clearForm() {
+      document.getElementById('edit-id').value = '';
+      document.getElementById('f-name').value = '';
+      document.getElementById('f-cat').value = 'غرف نوم';
+      document.getElementById('f-spec').value = '';
+      document.getElementById('f-status').value = 'جاهز للطلب';
+      document.getElementById('f-price').value = '';
+      document.getElementById('f-desc').value = '';
+    }
+
+    function startEdit(id) {
+      const it = state.items.find(x => x.id === id);
+      if (!it) return;
+      toggleOwner(true);
+      document.getElementById('edit-id').value = it.id;
+      document.getElementById('f-name').value = it.name;
+      document.getElementById('f-cat').value = it.cat || 'غرف نوم';
+      document.getElementById('f-spec').value = it.spec || '';
+      document.getElementById('f-status').value = it.status || 'جاهز للطلب';
+      document.getElementById('f-price').value = it.price || '';
+      document.getElementById('f-desc').value = it.desc || '';
+      document.getElementById('owner-drawer').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function saveItem(e) {
+      e.preventDefault();
+      const id = Number(document.getElementById('edit-id').value);
+      const data = {
+        name: document.getElementById('f-name').value.trim(),
+        cat: document.getElementById('f-cat').value,
+        spec: document.getElementById('f-spec').value.trim(),
+        status: document.getElementById('f-status').value,
+        price: document.getElementById('f-price').value.trim() || 'حسب الطلب',
+        desc: document.getElementById('f-desc').value.trim()
+      };
+      if (id) {
+        const idx = state.items.findIndex(x => x.id === id);
+        if (idx > -1) state.items[idx] = { ...state.items[idx], ...data };
+      } else {
+        state.items.unshift({ id: Date.now(), ...data });
+      }
+      clearForm();
+      persist();
+    }
+
+    function removeItem(id) {
+      if (!confirm('حذف هذا المنتج؟')) return;
+      state.items = state.items.filter(x => x.id !== id);
+      state.cart = state.cart.filter(c => c.id !== id);
+      persist();
+    }
+
+    function openDetail(id) {
+      const it = state.items.find(x => x.id === id);
+      if (!it) return;
+      document.getElementById('detail-content').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span class="pill">${esc(it.cat || 'أثاث')}</span>
+          <button class="btn btn-outline btn-sm" onclick="closeDetail()">إغلاق</button>
+        </div>
+        <h3 style="margin:0 0 8px; font-size:1.2rem;">${esc(it.name)}</h3>
+        <p style="color:var(--muted); margin:0 0 10px;">${esc(it.spec || '')}</p>
+        ${it.desc ? `<p style="margin:0 0 12px; font-size:0.92rem;">${esc(it.desc)}</p>` : ''}
+        <div style="font-size:1.15rem; font-weight:800; color:var(--primary); margin-bottom:16px;">${esc(it.price || 'حسب الطلب')}</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="addToCart(${it.id}); closeDetail();">🛒 أضف إلى سلة الطلب</button>
+          <a class="btn btn-wa btn-sm" href="${singleWaUrl(it)}" target="_blank" rel="noopener">💬 اطلب مباشرة</a>
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.add('open');
+    }
+
+    function closeDetail() {
+      document.getElementById('detail-modal').classList.remove('open');
+    }
+
+    function addToCart(id) {
+      const it = state.items.find(x => x.id === id);
+      if (!it) return;
+      const existing = state.cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: it.id, name: it.name, cat: it.cat, price: it.price, qty: 1 });
+      }
+      persist();
+    }
+
+    function updateCartBadge() {
+      const totalQty = state.cart.reduce((s, c) => s + (Number(c.qty) || 1), 0);
+      document.getElementById('cart-badge').textContent = totalQty;
+    }
+
+    function openCart() {
+      renderCart();
+      document.getElementById('cart-modal').classList.add('open');
+    }
+
+    function closeCart() {
+      document.getElementById('cart-modal').classList.remove('open');
+    }
+
+    function renderCart() {
+      const box = document.getElementById('cart-list');
+      if (!state.cart.length) {
+        box.innerHTML = '<p style="color:var(--muted); text-align:center; padding:18px 0;">سلة الطلب فارغة حالياً.</p>';
+        return;
+      }
+      box.innerHTML = state.cart.map((c, i) => `
+        <div class="cart-item">
+          <div>
+            <strong>${esc(c.name)}</strong>
+            <div style="font-size:0.8rem; color:var(--muted);">${esc(c.cat || '')} • ${esc(c.price || '')}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="changeCartQty(${i}, -1)">-</button>
+            <strong>${c.qty}</strong>
+            <button class="btn btn-outline btn-sm" onclick="changeCartQty(${i}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function changeCartQty(index, delta) {
+      const row = state.cart[index];
+      if (!row) return;
+      row.qty += delta;
+      if (row.qty <= 0) state.cart.splice(index, 1);
+      persist();
+      renderCart();
+    }
+
+    function clearCart() {
+      state.cart = [];
+      persist();
+      renderCart();
+    }
+
+    function waBase(text) {
+      const encoded = encodeURIComponent(text);
+      return state.waPhone ? `https://wa.me/${state.waPhone}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+    }
+
+    function singleWaUrl(it) {
+      const msg = `مرحباً ${state.brandName}، أرغب بالطلب أو الاستفسار عن:\n- القطعة: ${it.name}\n- الفئة: ${it.cat || ''}\n- المواصفات: ${it.spec || ''}\n- السعر: ${it.price || ''}`;
+      return waBase(msg);
+    }
+
+    function sendCartWa() {
+      if (!state.cart.length) return;
+      const lines = state.cart.map((c, idx) => `${idx + 1}. ${c.name} (الكمية: ${c.qty}) — ${c.price || ''}`).join('\n');
+      const msg = `مرحباً ${state.brandName}، أود طلب المنتجات التالية:\n${lines}`;
+      window.open(waBase(msg), '_blank', 'noopener');
+    }
+
+    function submitCustom(e) {
+      e.preventDefault();
+      const name = document.getElementById('c-name').value.trim();
+      const cat = document.getElementById('c-cat').value;
+      const note = document.getElementById('c-note').value.trim();
+      const msg = `مرحباً ${state.brandName}،\nالاسم: ${name}\nالنوع: ${cat}\nالتفاصيل والمقاسات: ${note}`;
+      window.open(waBase(msg), '_blank', 'noopener');
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify({ brandName: state.brandName, waPhone: state.waPhone, dark: state.dark, items: state.items }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'furniture-client-site.json';
+      a.click();
+    }
+
+    function importJson(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const d = JSON.parse(r.result);
+          if (d && Array.isArray(d.items)) {
+            state = { ...state, ...d };
+            document.body.classList.toggle('dark', !!state.dark);
+            persist();
+            alert('تم الاسترجاع بنجاح.');
+          }
+        } catch {
+          alert('ملف غير صالح.');
+        }
+      };
+      r.readAsText(f);
+    }
+
+    function renderGrid() {
+      const q = (document.getElementById('q-input')?.value || '').trim().toLowerCase();
+      const list = state.items.filter(it => {
+        if (activeCat !== 'الكل' && it.cat !== activeCat) return false;
+        return !q ||
+          it.name.toLowerCase().includes(q) ||
+          (it.cat || '').toLowerCase().includes(q) ||
+          (it.spec || '').toLowerCase().includes(q) ||
+          (it.desc || '').toLowerCase().includes(q);
+      });
+
+      const grid = document.getElementById('products-grid');
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty">لا توجد قطع مطابقة للاختيار الحالي.</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(it => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="pill">${esc(it.cat || 'أثاث')}</span>
+              <span class="pill pill-ok">${esc(it.status || 'متاح')}</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${esc(it.name)}</h3>
+              <div class="card-spec">${esc(it.spec || '')}</div>
+              <div class="card-price">${esc(it.price || 'حسب الطلب')}</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-sm" onclick="addToCart(${it.id})">🛒 أضف للسلة</button>
+            <button class="btn btn-outline btn-sm" onclick="openDetail(${it.id})">معاينة</button>
+            <button class="btn btn-outline btn-sm" onclick="startEdit(${it.id})">تعديل</button>
+            <button class="btn btn-outline btn-sm" onclick="removeItem(${it.id})">حذف</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    load();
+  </script>
+</body>
+</html>
